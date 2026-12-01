@@ -147,7 +147,7 @@ window.Ads = (() => {
   }
 
   // ---------- バナー ----------
-  // 操作ボタンやピースと重ならないよう、タイトル・あそびかた・ポーズ・結果画面の下中央にだけ出す(プレイ中は隠す)
+  // 内容のあるタイトル画面と結果画面の下中央にだけ出す（プレイ中・ポーズ・あそびかたでは隠す）。いつ出すかは main.js が決める
   const banner = { want: false, state: 'none', busy: false }; // state: none | shown | hidden
   function setBanner(want) {
     if (banner.want === want) return;
