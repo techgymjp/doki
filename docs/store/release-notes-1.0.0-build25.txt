@@ -1,0 +1,12 @@
+<ja-JP>
+・広告の表示を控えめにしました
+　- バナー広告は、クリア後の結果画面だけに表示します
+　- 全画面広告は、ステージを何回かクリアしたあとに「次のステージへ」を押したときだけ表示します
+・パズルにじっくり集中して遊べるようになりました
+</ja-JP>
+<en-US>
+- Fewer ads
+  - Banner ads now appear only on the result screen after you clear a stage
+  - Full-screen ads now appear only when you tap "Next stage" after clearing several stages
+- Enjoy the puzzles with fewer interruptions
+</en-US>
