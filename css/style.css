@@ -184,7 +184,6 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 #pause .result-actions { grid-template-columns: 1fr; }
 #btn-auto { background: #7a4a1c; }
 /* アプリ版：画面の下中央に出る広告バナー（高さ 50dp）とボタンが重ならないようにする */
-body.app #title { padding-bottom: calc(env(safe-area-inset-bottom) + 66px); }
 body.app .modal { padding-bottom: 66px; }
 /* 英語表示：ロゴは字間をつめ、長い名前は折り返す */
 html[lang=en] .logo h1 { letter-spacing: .04em; padding-left: .04em; font-size: clamp(40px, 10vw, 84px); }

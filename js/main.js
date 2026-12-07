@@ -27,15 +27,15 @@ const openExternal = (u) => {
 const AUTO_MAX = 5;
 
 // ---- 全画面広告の出し方（AdMob のポリシーに合わせて控えめに） ----
-// ・ステージをクリアしたあとの区切り（結果画面の「次のステージへ」「もう一度」「タイトルへ」）だけで出す
-// ・プレイ開始、ポーズからの再開、あそびかたを閉じたときなどには出さない
-// ・前回から 3 分以上たっていないときは出さない（起動直後も 3 分は出さない）
-const AD_INTERVAL_MS = 3 * 60 * 1000;
+// ・結果画面で「次のステージへ」を押したときだけ出す（「もう一度」「タイトルへ」、プレイ開始、ポーズ、あそびかたでは出さない）
+// ・前回の広告から 2 ステージ以上クリアしていて、5 分以上たっているときだけ（起動直後の 5 分も出さない）
+const AD_INTERVAL_MS = 5 * 60 * 1000;
+const AD_CLEARS = 2;
 let lastAdAt = Date.now();
-let clearedSinceAd = false;
+let clearsSinceAd = 0;
 async function breakAd() {
-  if (!clearedSinceAd || Date.now() - lastAdAt < AD_INTERVAL_MS) return;
-  clearedSinceAd = false;
+  if (clearsSinceAd < AD_CLEARS || Date.now() - lastAdAt < AD_INTERVAL_MS) return;
+  clearsSinceAd = 0;
   lastAdAt = Date.now();
   await Ads.showInterstitial(3000);
 }   // おまかせ（リワード広告）は 1 ステージ 5 回まで
@@ -238,10 +238,9 @@ autoBtn.addEventListener('click', async () => {
   updateAutoBtn();
 });
 
-// ---- 広告バナー：内容のあるタイトル画面と結果画面だけ（プレイ中・ポーズ・あそびかたでは出さない） ----
+// ---- 広告バナー：出土品の解説がある結果画面だけ（タイトル・プレイ中・ポーズ・あそびかたでは出さない） ----
 setInterval(() => {
-  const onTitle = !ui.title.hidden && !ui.title.classList.contains('hide') && $('howto').hidden;
-  Ads.setBanner(onTitle || (!ui.result.hidden && $('pause').hidden));
+  Ads.setBanner(!ui.result.hidden && $('pause').hidden);
 }, 300);
 
 // ---- 戻るボタン（Android） ----
@@ -288,9 +287,8 @@ function previewShift() {
 }
 addEventListener('resize', () => { if (!ui.title.hidden) previewShift(); });
 
-// トップ画面にもどる（ポーズ・結果画面から）。全画面広告はクリア後の区切りのときだけ
-async function goTitle() {
-  await breakAd();
+// トップ画面にもどる（ポーズ・結果画面から）。全画面広告は出さない
+function goTitle() {
   backToTitle();
 }
 function backToTitle() {
@@ -306,7 +304,7 @@ function backToTitle() {
 
 function showResult(r) {
   lastResult = r;
-  clearedSinceAd = true;
+  clearsSinceAd++;
   const cur = S(stageIndex);
   saveCleared(cur.id);
   $('result-title').innerHTML = nameHTML(cur);
@@ -370,7 +368,7 @@ $('btn-next').addEventListener('click', async () => {
   ui.title.hidden = false;
   ui.title.classList.remove('hide');
 });
-$('btn-again').addEventListener('click', async () => { await breakAd(); startStage(); });
+$('btn-again').addEventListener('click', () => { startStage(); });
 $('btn-view-pot').addEventListener('click', () => { ui.result.hidden = true; game.setViewShift(0, 0); });
 $('btn-title').addEventListener('click', goTitle);
 
