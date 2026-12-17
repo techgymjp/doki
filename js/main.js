@@ -1,14 +1,13 @@
 import { Game } from './game.js';
 import { STAGES } from './artifacts/index.js';
 import * as sfx from './audio.js';
-import { EN } from './artifacts/en.js';
-import { t, lang, applyStatic, setLang } from './i18n.js';
+import { t, lang, initLang, setLang, artifactText, LANGS } from './i18n.js';
 
-applyStatic();
-// 言語に合わせたステージの名前・説明
-// 名前とよみ（日本語はルビ、英語は名前の上に小さくローマ字）
-const nameHTML = (c) => (lang === 'en' ? `<span class="romaji">${c.ruby}</span>${c.name}` : `<ruby>${c.name}<rt>${c.ruby}</rt></ruby>`);
-const S = (i) => (lang === 'en' ? { ...STAGES[i], ...EN[STAGES[i].id] } : STAGES[i]);
+await initLang();
+// 言語に合わせたステージの名前・説明（文言は js/lang/<言語>.js）
+// 名前とよみ（日本語はルビ、ほかの言語は名前の上に小さく日本語のよみのローマ字）
+const nameHTML = (c) => (lang === 'ja' ? `<ruby>${c.name}<rt>${c.ruby}</rt></ruby>` : `<span class="romaji">${c.ruby}</span>${c.name}`);
+const S = (i) => ({ ...STAGES[i], ...artifactText(STAGES[i].id) });
 
 const $ = (id) => document.getElementById(id);
 
@@ -127,7 +126,7 @@ function renderList() {
   const cur = S(stageIndex);
   const maxLv = Math.max(...STAGES.map((st) => st.level || 1));
   const stars = '★'.repeat(cur.level || 1) + '☆'.repeat(maxLv - (cur.level || 1));
-  ui.info.innerHTML = `${nameHTML(cur)}<span>${cur.era}${lang === 'en' ? ' | ' : '｜'}${cur.place}</span><span class="level">${t('stage.level', { stars, n: cur.pieces })}</span>`;
+  ui.info.innerHTML = `${nameHTML(cur)}<span>${cur.era}${t('sep')}${cur.place}</span><span class="level">${t('stage.level', { stars, n: cur.pieces })}</span>`;
 }
 
 async function selectStage(i) {
@@ -152,6 +151,7 @@ function startStage() {
   const cur = S(stageIndex);
   ui.result.hidden = true;
   ui.hud.hidden = false;
+  requestAnimationFrame(fitTexts);
   $('hud-kind').textContent = t('stage.label', { n: stageIndex + 1, kind: cur.kind });
   $('hud-title').textContent = cur.name;
   $('hud-count').textContent = `0 / ${cur.pieces}`;
@@ -260,7 +260,24 @@ if (App) {
 if (window.APP_VERSION && window.APP_VERSION !== 'dev') $('build-info').textContent = window.APP_VERSION;
 Ads.initDone.then(() => { if (Ads.privacyOptionsRequired) $('ad-privacy').hidden = false; updateAutoBtn(); });
 // 言語の切りかえ（タイトル画面）
+// 言語によって長さがちがうので、ロゴがはみ出すときは文字を小さくし、HUD のボタンは2行にする
+function fitTexts() {
+  const h1 = document.querySelector('.logo h1');
+  if (h1) {
+    h1.style.fontSize = '';
+    for (let i = 0; i < 30 && h1.scrollWidth > h1.clientWidth + 1; i++) {
+      h1.style.fontSize = `${parseFloat(getComputedStyle(h1).fontSize) * 0.94}px`;
+    }
+  }
+  const hb = document.querySelector('.hud-buttons');
+  if (hb) {
+    hb.classList.remove('long');
+    if ([...hb.querySelectorAll('button')].some((b) => !b.hidden && b.offsetParent && b.scrollWidth > b.clientWidth + 1)) hb.classList.add('long');
+  }
+}
+addEventListener('resize', fitTexts);
 function refreshTexts() {
+  requestAnimationFrame(fitTexts);
   renderList();
   setListOpen(titleBottom.classList.contains('open'));
   ui.start.textContent = ui.start.disabled ? t('title.loading') : t('title.start');
@@ -269,9 +286,16 @@ function refreshTexts() {
   nativeShareLabel();
   updateAutoBtn();
 }
-$('lang-btn').addEventListener('click', (e) => {
-  e.preventDefault();
-  setLang(lang === 'ja' ? 'en' : 'ja');
+// 言語メニュー（その言語での名前で並べる）
+const langSel = $('lang-select');
+for (const [code, label] of Object.entries(LANGS)) {
+  const o = document.createElement('option');
+  o.value = code; o.textContent = label; o.lang = code;
+  langSel.append(o);
+}
+langSel.value = lang;
+langSel.addEventListener('change', async () => {
+  await setLang(langSel.value);
   refreshTexts();
 });
 $('ad-privacy-link').addEventListener('click', (e) => { e.preventDefault(); Ads.showPrivacyOptions(); });

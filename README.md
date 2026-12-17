@@ -45,7 +45,7 @@ npx http-server -p 8080
 
 [Capacitor](https://capacitorjs.com/) で Web 版をそのまま Android アプリにしています（パッケージ名 `jp.techgym.doki`、縦画面）。
 ゲームのファイルはアプリに同梱するので、オフラインでも遊べます。
-日本語と英語に対応しています（端末の言語が日本語なら日本語、それ以外は英語。タイトル画面の「English／日本語」で切りかえ。URL に `?lang=en` でも指定できます）。
+15 言語に対応しています（日本語・英語・スペイン語・ポルトガル語（ブラジル）・ドイツ語・フランス語・イタリア語・韓国語・中国語（繁体字）・インドネシア語・ロシア語・ベトナム語・トルコ語・タイ語・アラビア語）。端末の言語で自動で選び（対応していない言語は英語）、タイトル画面の 🌐 メニューで切りかえられます。URL の `?lang=ko` などでも指定できます。アラビア語は右から左に表示します。
 
 - 動作確認用 APK（テスト広告・デバッグ署名）：`main` に push するたびに GitHub Actions がビルドして、Release に載せます
   - リリース画面：https://github.com/techgymjp/doki/releases/tag/android-latest
@@ -88,8 +88,8 @@ index.html
 css/style.css
 vendor/three/         three.js（同梱）
 js/ads.js             広告（アプリ版だけ動く）
-js/i18n.js            日本語・英語の文字
-js/artifacts/en.js    出土品の英語の名前と解説
+js/i18n.js            言語の選び方と切りかえ
+js/lang/<言語>.js     画面の文言と出土品の名前・解説（言語ごと。ja.js が原文）
 scripts/build-web.js  アプリに入れるファイルを www/ にまとめる
 android/              Android アプリ（Capacitor）
 js/main.js            画面遷移・UI
@@ -99,7 +99,7 @@ js/sdfbuild.js        距離関数で表した立体（土偶など）の中空�
 js/noise.js           乱数・ノイズ
 js/audio.js           効果音
 js/artifacts/index.js ステージの一覧と順番
-js/artifacts/kaen.js  火焔型土器の形・文様・解説
+js/artifacts/kaen.js  火焔型土器の形・文様
 js/artifacts/dogu.js  遮光器土偶の形・文様・解説
 js/artifacts/venus.js 縄文のビーナスの形・文様・解説
 js/artifacts/megami.js 仮面の女神の形・文様・解説

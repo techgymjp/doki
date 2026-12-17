@@ -78,7 +78,10 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 720px) {
   .hud-help { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 48px); }
   .hud-buttons { left: 12px; justify-content: space-between; }
-  .hud-buttons button { flex: 1; padding: 9px 2px; font-size: 12px; white-space: nowrap; }
+  .hud-buttons { flex-wrap: nowrap; }
+  .hud-buttons button { flex: 1 1 0; min-width: 0; padding: 9px 2px; font-size: 12px; white-space: nowrap; }
+  /* 文字の長い言語は、ボタンの中で2行に折り返す */
+  .hud-buttons.long button { white-space: normal; line-height: 1.1; padding: 5px 1px; font-size: 10.5px; }
 }
 
 /* ---- トースト ---- */
@@ -176,6 +179,12 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 .title-sub-actions button { flex: 1; background: transparent; border: 1px solid var(--line); border-radius: 12px; padding: 9px; font-weight: 700; color: inherit; }
 .legal { margin: 0; text-align: center; font-size: 11px; color: var(--muted); display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .legal a { color: var(--muted); }
+/* 言語メニュー */
+.lang-pick { display: inline-flex; align-items: center; gap: 4px; }
+.lang-pick select { font: inherit; font-size: 12px; color: var(--ink); background: rgba(28, 20, 14, 0.9); border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px; max-width: 170px; }
+/* 右から左に書く言語（アラビア語） */
+html[dir=rtl] .romaji { letter-spacing: 0; }
+html[dir=rtl] .result-desc, html[dir=rtl] .card { text-align: right; }
 #build-info:empty { display: none; }
 #howto .desc p { margin: 0 0 10px; }
 #howto, #pause { z-index: 30; }
@@ -186,18 +195,28 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 /* アプリ版：画面の下中央に出る広告バナー（高さ 50dp）とボタンが重ならないようにする */
 body.app .modal { padding-bottom: 66px; }
 /* 英語表示：ロゴは字間をつめ、長い名前は折り返す */
-html[lang=en] .logo h1 { letter-spacing: .04em; padding-left: .04em; font-size: clamp(40px, 10vw, 84px); }
-html[lang=en] .logo .sub { letter-spacing: .2em; padding-left: .2em; }
-html[lang=en] .artifact .nm { font-size: 12px; text-align: center; line-height: 1.25; }
-html[lang=en] .artifact .kind { font-size: 10px; }
-html[lang=en] .hud-buttons button { font-size: 12px; }
+html:not([lang=ja]) .logo h1 { letter-spacing: .04em; padding-left: .04em; font-size: clamp(40px, 10vw, 84px); }
+html:not([lang=ja]) .logo .sub { letter-spacing: .2em; padding-left: .2em; }
+html:not([lang=ja]) .artifact .nm { font-size: 12px; text-align: center; line-height: 1.25; }
+html:not([lang=ja]) .artifact .kind { font-size: 10px; }
+html:not([lang=ja]) .hud-buttons button { font-size: 12px; }
 .romaji { display: block; font-family: var(--gothic); font-size: 11px; font-weight: 400; color: var(--muted); letter-spacing: .04em; }
 .artifact { min-width: 0; }
 .stat b { white-space: nowrap; }
-html[lang=en] .hud-name { min-width: 0; }
-html[lang=en] .hud-name strong { font-size: 15px; line-height: 1.2; }
-html[lang=en] .stat { min-width: 60px; padding: 6px 9px; }
-html[lang=en] .artifact .nm { white-space: normal; overflow-wrap: anywhere; }
+html:not([lang=ja]) .hud-name { min-width: 0; }
+html:not([lang=ja]) .hud-name strong { font-size: 15px; line-height: 1.2; }
+html:not([lang=ja]) .stat { min-width: 60px; padding: 6px 9px; }
+html:not([lang=ja]) .artifact .nm { white-space: normal; }
 /* Web 版だけ：Android アプリ版へのリンク */
 .store-link { display: block; text-align: center; padding: 9px; border: 1px solid var(--accent); border-radius: 12px; color: var(--accent-2); font-weight: 700; font-size: 14px; text-decoration: none; background: rgba(224,121,58,.08); }
 .store-link:hover { background: rgba(224,121,58,.18); }
+
+/* 日本語・中国語・韓国語以外は、欧文の書体を先に使う（CJK の書体だと欧文・キリル文字の字間が広がるため） */
+html:not([lang=ja]):not([lang=zh-TW]):not([lang=ko]) { --mincho: 'Noto Serif', Georgia, 'Times New Roman', serif; --gothic: system-ui, Roboto, 'Noto Sans', 'Segoe UI', sans-serif; }
+/* タイ語・アラビア語は字間をあけると文字がくずれるので、字間をあけない */
+html[lang=th] *, html[lang=ar] * { letter-spacing: 0 !important; }
+/* 長い単語は折り返す（ドイツ語など） */
+html:not([lang=ja]) .artifact .nm { overflow-wrap: break-word; hyphens: auto; }
+/* 数字（ピース数・時間）は右から左の言語でも左から右に並べる */
+#hud-count, #hud-time, .result-stats b { direction: ltr; unicode-bidi: isolate; }
+html:not([lang=ja]) .logo h1 { white-space: nowrap; }
