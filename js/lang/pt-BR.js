@@ -72,7 +72,7 @@ export default {
     "share.native": "Outros apps",
     "share.dialog": "Compartilhe seu resultado",
     "share.auto": " (Auto ×{n})",
-    "share.text": "Restaurei a fase {n} “{name}” em {time}{auto} no jogo “Restaure! Jomon e Haniwa”! #Restaure",
+    "share.text": "Restaurei a fase {n} “{name}” em {time}{auto} no jogo “Restaure! Jomon e Haniwa”! #Restaure #techgym",
     "loading.text": "Preparando a peça…",
     "sep": " | ",
     "title.langLabel": "Idioma"

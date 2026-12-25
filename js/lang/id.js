@@ -72,7 +72,7 @@ export default {
     "share.native": "Aplikasi lain",
     "share.dialog": "Bagikan hasilmu",
     "share.auto": " (Auto ×{n})",
-    "share.text": "Aku berhasil memulihkan Tahap {n} “{name}” dalam {time}{auto} di “Pulihkan! Jomon & Haniwa”! #PulihkanJomon",
+    "share.text": "Aku berhasil memulihkan Tahap {n} “{name}” dalam {time}{auto} di “Pulihkan! Jomon & Haniwa”! #PulihkanJomon #techgym",
     "loading.text": "Menyiapkan benda kuno…",
     "sep": " | ",
     "title.langLabel": "Bahasa"

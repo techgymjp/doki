@@ -72,7 +72,7 @@ export default {
     "share.native": "แอปอื่นๆ",
     "share.dialog": "แชร์ผลลัพธ์",
     "share.auto": " (ออโต้ ×{n})",
-    "share.text": "ฉันบูรณะด่าน {n} “{name}” สำเร็จใน {time}{auto} ในเกม “บูรณะเลย! โจมง & ฮานิวะ”! #บูรณะเลย",
+    "share.text": "ฉันบูรณะด่าน {n} “{name}” สำเร็จใน {time}{auto} ในเกม “บูรณะเลย! โจมง & ฮานิวะ”! #บูรณะเลย #techgym",
     "loading.text": "กำลังเตรียมโบราณวัตถุ…",
     "sep": " | ",
     "title.langLabel": "ภาษา"

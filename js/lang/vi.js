@@ -72,7 +72,7 @@ export default {
     "share.native": "Ứng dụng khác",
     "share.dialog": "Chia sẻ kết quả",
     "share.auto": " (Tự động ×{n})",
-    "share.text": "Mình đã phục dựng Màn {n} “{name}” trong {time}{auto} ở “Phục Dựng! Jomon & Haniwa”! #PhụcDựng",
+    "share.text": "Mình đã phục dựng Màn {n} “{name}” trong {time}{auto} ở “Phục Dựng! Jomon & Haniwa”! #PhụcDựng #techgym",
     "loading.text": "Đang chuẩn bị cổ vật…",
     "sep": " | ",
     "title.langLabel": "Ngôn ngữ"

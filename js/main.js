@@ -350,7 +350,8 @@ function showResult(r) {
 }
 
 // ---- シェア ----
-const SHARE_URL = 'https://techgym.jp/column/claude-code-game-doki/';
+// シェアで共有する URL は Web 版（GitHub Pages）
+const SHARE_URL = 'https://techgymjp.github.io/doki/';
 let lastResult = null;
 function shareText() {
   const cur = S(stageIndex);

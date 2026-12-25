@@ -72,7 +72,7 @@ export default {
     "share.native": "其他 App",
     "share.dialog": "分享結果",
     "share.auto": "（自動 {n} 次）",
-    "share.text": "我在「復原吧！土器・土偶・埴輪」用 {time}{auto} 復原了第{n}關「{name}」！ #復原吧",
+    "share.text": "我在「復原吧！土器・土偶・埴輪」用 {time}{auto} 復原了第{n}關「{name}」！ #復原吧 #techgym",
     "loading.text": "正在準備出土文物…",
     "sep": "｜",
     "title.langLabel": "語言"

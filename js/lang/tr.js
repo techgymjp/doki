@@ -72,7 +72,7 @@ export default {
     "share.native": "Diğer uygulamalar",
     "share.dialog": "Sonucunu paylaş",
     "share.auto": " (Oto ×{n})",
-    "share.text": "“Onar Bakalım! Jomon & Haniwa”da Bölüm {n} “{name}” eserini {time}{auto} sürede onardım! #OnarBakalım",
+    "share.text": "“Onar Bakalım! Jomon & Haniwa”da Bölüm {n} “{name}” eserini {time}{auto} sürede onardım! #OnarBakalım #techgym",
     "loading.text": "Eser hazırlanıyor…",
     "sep": " | ",
     "title.langLabel": "Dil"

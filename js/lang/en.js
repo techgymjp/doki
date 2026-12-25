@@ -72,7 +72,7 @@ export default {
     "share.native": "More apps",
     "share.dialog": "Share your result",
     "share.auto": " (Auto ×{n})",
-    "share.text": "I restored Stage {n} “{name}” in {time}{auto} in “Restore It! Jomon & Haniwa”! #RestoreIt",
+    "share.text": "I restored Stage {n} “{name}” in {time}{auto} in “Restore It! Jomon & Haniwa”! #RestoreIt #techgym",
     "loading.text": "Preparing the artifact…",
     "sep": " | ",
     "title.langLabel": "Language"

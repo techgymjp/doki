@@ -72,7 +72,7 @@ export default {
     "share.native": "Altre app",
     "share.dialog": "Condividi il risultato",
     "share.auto": " (Auto ×{n})",
-    "share.text": "Ho restaurato il livello {n} “{name}” in {time}{auto} su “Restauralo! Jomon e Haniwa”! #Restauralo",
+    "share.text": "Ho restaurato il livello {n} “{name}” in {time}{auto} su “Restauralo! Jomon e Haniwa”! #Restauralo #techgym",
     "loading.text": "Preparazione del reperto…",
     "sep": " | ",
     "title.langLabel": "Lingua"

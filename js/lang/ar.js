@@ -72,7 +72,7 @@ export default {
     "share.native": "تطبيقات أخرى",
     "share.dialog": "شارك نتيجتك",
     "share.auto": " (تلقائي ×{n})",
-    "share.text": "رمَّمتُ المرحلة {n} «{name}» في {time}{auto} في لعبة «رمِّمها! جومون وهانيوا»! #رممها",
+    "share.text": "رمَّمتُ المرحلة {n} «{name}» في {time}{auto} في لعبة «رمِّمها! جومون وهانيوا»! #رممها #techgym",
     "loading.text": "جارٍ تجهيز القطعة الأثرية…",
     "sep": " | ",
     "title.langLabel": "اللغة"

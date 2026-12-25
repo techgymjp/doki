@@ -72,7 +72,7 @@ export default {
     "share.native": "ほかのアプリ",
     "share.dialog": "結果をシェア",
     "share.auto": "（おまかせ{n}回）",
-    "share.text": "「復元せよ 土器・土偶・埴輪」でステージ{n}「{name}」を{time}{auto}で復元しました！ #復元せよ",
+    "share.text": "「復元せよ 土器・土偶・埴輪」でステージ{n}「{name}」を{time}{auto}で復元しました！ #復元せよ #techgym",
     "loading.text": "出土品を準備しています…",
     "sep": "｜",
     "title.langLabel": "言語"

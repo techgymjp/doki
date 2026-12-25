@@ -72,7 +72,7 @@ export default {
     "share.native": "다른 앱",
     "share.dialog": "결과 공유하기",
     "share.auto": " (자동 {n}번)",
-    "share.text": "‘복원하라! 토기·토우·하니와’에서 스테이지 {n} ‘{name}’을(를) {time}{auto} 만에 복원했어요! #복원하라",
+    "share.text": "‘복원하라! 토기·토우·하니와’에서 스테이지 {n} ‘{name}’을(를) {time}{auto} 만에 복원했어요! #복원하라 #techgym",
     "loading.text": "출토품을 준비하고 있어요…",
     "sep": " | ",
     "title.langLabel": "언어"
